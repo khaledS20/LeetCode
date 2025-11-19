@@ -1,16 +1,17 @@
 class Solution {
 public:
-    bool isOneBitCharacter(vector<int>& bits) {
-        int n = bits.size();
-        int i = 0;
+    int findFinalValue(vector<int>& nums, int original) {
 
-        while (i < n - 1) {
-            if (bits[i] == 1)
-                i += 2;   // two-bit character
-            else
-                i += 1;   // one-bit character
+        unordered_set<int>items(nums.begin(), nums.end());
+        int target = original;
+
+        // if(!(items.count(target)))  return target;      
+
+        for(int i =0; i<nums.size(); i++){
+            if(items.count(target)){
+                target*=2;
+            }
         }
-
-        return i == n - 1;  // if we land on last index → it's one-bit
+        return target;
     }
 };
